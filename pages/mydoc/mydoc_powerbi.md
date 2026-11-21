@@ -50,6 +50,11 @@ If you encounter the error `The type of the current preview value is too complex
 SelectedTable = Source{[Schema="dbo", Item="tableName"]}[Data],
 SelectedColumns = Table.SelectColumns(SelectedTable, {"column1","column2", "column3"})
 in SelectedColumns
+
+or the following one that should load data faster
+
+= OData.Feed("xxxxx.api.crm4.dynamics.com/api/data/v9.1/opportunities?"
+& "$filter=statecode eq 1 or actualclosedate eq null", null, [Implementation="2.0"])
 ```
 or this query for many-to-many relationship :
 ```
