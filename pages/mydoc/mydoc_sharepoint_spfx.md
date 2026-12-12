@@ -16,7 +16,7 @@ folder: mydoc
   <div class="tab-content">
 <div role="tabpanel" class="tab-pane active" id="general" markdown="1">
 SPFx is JavaScript running directly in the browser. Microsoft implemented a complete framework using this stack:
-* TypeScrit: a typed JavaScript that compiles into JavaScript
+* TypeScript: a typed JavaScript that compiles into JavaScript
 * Node.js: enable running JavaScript on server and running scripts such as yeoman(yo)/heft
 * VS Code
 * Libraries: React (UI), Pnp (SP interactions), Office UI Fabric (graphic components like buttons and lists)
@@ -52,7 +52,7 @@ Managing this entire stack can lead to version compatibility issues between tool
 1. `Get-Module -ListAvailable -Name Microsoft.Online.SharePoint.PowerShell`: check if the module is already installed
 2. `Install-Module -Name Microsoft.Online.SharePoint.PowerShell -Scope CurrentUser`
 3. `Import-Module Microsoft.Online.SharePoint.PowerShell`
-4. `Connect-SPOService -Url https://tenantName-admin.sharepoint.com`: connection using admin acess
+4. `Connect-SPOService -Url https://tenantName-admin.sharepoint.com`: connection using admin access
 5. `Add-SPOSiteCollectionAppCatalog -Site https://tenantName.sharepoint.com/sites/siteName`: create the App Catalog for the target site
 
 ### 💡 Tips
@@ -77,12 +77,12 @@ If Node.js is already installed, you must uninstall it before installing NVM. `N
 2. Run `yo @microsoft/sharepoint`
 {% include image.html file="sharepoint_fieldCustomizer.png" max-width="70%" %}
 
-### ⚙️ Strcuture
+### ⚙️ Structure
 * `config/serve.json`: needs to be updated to test your component locally.
 * `sharepoint/assets/elements.xml`: is only used to create SP columns and can then be deleted.
 
 ### 🔌 Link a component to a SharePoint field
-1. Run this query to to fetch the existing field's properties: `https://tenantName.sharepoint.com/sites/siteName/_api/web/fields/getbyinternalnameortitle('fieldInternalName')?$select=ClientSideComponentId,InternalName,TypeAsString,Group`
+1. Run this query to fetch the existing field's properties: `https://tenantName.sharepoint.com/sites/siteName/_api/web/fields/getbyinternalnameortitle('fieldInternalName')?$select=ClientSideComponentId,InternalName,TypeAsString,Group`
 2. Update config files:
     * `sharepoint/assets/elements.xml`
     * `src/extensions/{componentName}/{componentName}FieldCustomizer.manifest.json`

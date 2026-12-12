@@ -1,7 +1,7 @@
 ---
-title: Canva Apps
-keywords: canva apps, power fx
-summary: "Canva Apps allows users to quickly build custom mobile or web apps using a drag-and-drop interface. They connect to many data sources and enable real-time data interaction, helping organizations simplify processes and boost productivity"
+title: Canvas Apps
+keywords: canvas apps, power fx
+summary: "Canvas Apps allow users to quickly build custom mobile or web apps using a drag-and-drop interface. They connect to many data sources and enable real-time data interaction, helping organizations simplify processes and boost productivity"
 sidebar: mydoc_sidebar
 toc: false
 permalink: mydoc_canvaapps.html
@@ -28,14 +28,14 @@ folder: mydoc
 <div role="tabpanel" class="tab-pane" id="sharepoint" markdown="1">
 ## 📚 Documentation
 * <a href="https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/sharepoint-form-integration" target="_blank" rel="noopener noreferrer">SharePoint forms integration</a>
-* <a target="\_blank" class="noCrossRef" href="{{ "pdf/CustomFormsMigration.pdf"}}"><button type="button" class="btn btn-default" aria-label="Left Align"><span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span> Best practices for SharePoint custom forms </button></a>
+* <a target="_blank" rel="noopener noreferrer" class="noCrossRef" href="{{ "pdf/CustomFormsMigration.pdf"}}"><button type="button" class="btn btn-default" aria-label="Left Align"><span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span> Best practices for SharePoint custom forms </button></a>
 
 #### 🚀 Deploy SharePoint custom form from DEV to PROD
 1. In DEV, go to List settings > Form settings > See versions and usage > Export package > Create as new
 2. <a href="https://github.com/gedeontofidji/PowerShell/blob/main/CanvaApp/DeployFromDevToProd.ps1" target="_blank" rel="noopener noreferrer">Run this script in the folder where the exported package is</a>. `PowerShell may not run the script due to execution policy. In that case, create each script file manually by copying the content.`
-4. In PROD, go to List settings > Form settings > Use the default SharePoint form > Delete custom form
-5. Open PowerApp portal in the environment where you want to migrate the SharePoint form > Import canvas app
-6. In PROD, open the SharePoint form and publish it
+3. In PROD, go to List settings > Form settings > Use the default SharePoint form > Delete custom form
+4. Open PowerApp portal in the environment where you want to migrate the SharePoint form > Import canvas app
+5. In PROD, open the SharePoint form and publish it
 </div>
 
 <div role="tabpanel" class="tab-pane" id="sharepoint-patch" markdown="1">

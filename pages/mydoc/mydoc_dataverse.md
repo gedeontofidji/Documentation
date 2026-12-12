@@ -25,7 +25,7 @@ folder: mydoc
 
 ## API request
 * You can directly fetch data from Dataverse in your browser using this syntax `https://organisationName.crm4.dynamics.com/api/data/v9.2/entityPluralName?$select=field1,field2&$filter=field1 eq xxx&$orderby=field1 asc`
-* Use `https://organasationName.crm4.dynamics.com/api/data/v9.2/EntityDefinitions?$select=LogicalName,EntitySetName` to find the entityPluralName of an entity
+* Use `https://organisationName.crm4.dynamics.com/api/data/v9.2/EntityDefinitions?$select=LogicalName,EntitySetName` to find the entityPluralName of an entity
 </div>
 </div>
 

@@ -19,9 +19,9 @@ folder: mydoc
 * Access the old classic settings UI : `https://organisationName.crm4.dynamics.com/main.aspx?settingsonly=true`
 </div>
 
-<div role="tabpanel" id="features" markdown="1">
+<div role="tabpanel" class="tab-pane" id="features" markdown="1">
 ## Features
-* <a href="https://www.microsoft.com/en-us/power-platform/blog/2026/06/04/advanced-connector-policies-are-generally-available/" target="_blank" rel="noopener noreferrer">Advances connector policies</a>
+* <a href="https://www.microsoft.com/en-us/power-platform/blog/2026/06/04/advanced-connector-policies-are-generally-available/" target="_blank" rel="noopener noreferrer">Advanced connector policies</a>
 </div>
 
 </div>

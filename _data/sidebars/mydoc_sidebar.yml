@@ -22,7 +22,7 @@ entries:
       url: /mydoc_powerapps.html
       output: web, pdf
 
-    - title: Canva Apps
+    - title: Canvas Apps
       url: /mydoc_canvaapps.html
       output: web, pdf
 

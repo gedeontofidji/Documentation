@@ -19,10 +19,10 @@ folder: mydoc
 * [Admin Center](https://go.microsoft.com/fwlink/?linkid=2185220)
 
 ## Change the interface language
-1. Select your name or profile on a Sharepoint Site
+1. Select your name or profile on a SharePoint site
 2. Select My profile Office => Update profile
 3. Select the link “here”
-4. Modify the language in the section Language and region”
+4. Modify the language in the section “Language and region”
 </div>
 
 <div role="tabpanel" class="tab-pane" id="api" markdown="1">
@@ -63,7 +63,7 @@ To perform actions on objects search for `<FunctionImport>` tags. For example, `
 <div role="tabpanel" class="tab-pane" id="content-type" markdown="1">
 ## Content Type
 💡Tips
-* When you update a content type template with the same name, you should run a sript to clean Office data cache on computers of users. It will avoid warming messages.
+* When you update a content type template with the same name, you should run a script to clean the Office data cache on users' computers. It will avoid warning messages.
 </div>
 
 <div role="tabpanel" class="tab-pane" id="list-library" markdown="1">

@@ -4,14 +4,14 @@ keywords: dataverse, powerbi
 sidebar: mydoc_sidebar
 permalink: mydoc_powerbi.html
 toc: false
-summary: PowerBI is a Microsofttool that allows users to visualize data, create interactive reports, and share insights across an organization. It connects to various data sources, enabling real-time data analysis.
+summary: PowerBI is a Microsoft tool that allows users to visualize data, create interactive reports, and share insights across an organization. It connects to various data sources, enabling real-time data analysis.
 ---
 
 <ul id="profileTabs" class="nav nav-tabs">
     <li class="active"><a class="noCrossRef" href="#documentation" data-toggle="tab">Documentation</a></li>
     <li><a class="noCrossRef" href="#best-practice" data-toggle="tab">Model best practices</a></li>
     <li><a class="noCrossRef" href="#dataverse-connection" data-toggle="tab">Dataverse connection</a></li>
-    <li><a class="noCrossRef" href="#user-interface" data-toggle="tab">Userf interface</a></li>
+    <li><a class="noCrossRef" href="#user-interface" data-toggle="tab">User interface</a></li>
 </ul>
   <div class="tab-content">
 <div role="tabpanel" class="tab-pane active" id="documentation" markdown="1">
@@ -20,7 +20,7 @@ summary: PowerBI is a Microsofttool that allows users to visualize data, create 
 </div>
 
 <div role="tabpanel" class="tab-pane" id="best-practice" markdown="1">
-* Organize datas by creating a `_rawDatas` folder to store all implicit measures
+* Organize data by creating a `_rawDatas` folder to store all implicit measures
 * Disable Time Intelligence in `File > Options and settings > Options > Enable Time Intelligence`
 * Replace implicit measures automatically created by PowerBI with explicit DAX measures `explicitMeasure = SUM('Table'[implicitMeasure])` for better clarity and control
 {% include image.html file="powerbi_rawdatas.png" max-width="65%" %}
@@ -50,9 +50,9 @@ If you encounter the error `The type of the current preview value is too complex
 SelectedTable = Source{[Schema="dbo", Item="tableName"]}[Data],
 SelectedColumns = Table.SelectColumns(SelectedTable, {"column1","column2", "column3"})
 in SelectedColumns
-
-or the following one that should load data faster
-
+```
+or the following one that should load data faster :
+```
 = OData.Feed("xxxxx.api.crm4.dynamics.com/api/data/v9.1/opportunities?"
 & "$filter=statecode eq 1 or actualclosedate eq null", null, [Implementation="2.0"])
 ```
@@ -63,7 +63,7 @@ JunctionTable = Source{[Schema="dbo", Item="relationshipTableName"]}[Data]
 in JunctionTable
 ```
 
-### Retrieve option set piclist
+### Retrieve option set picklist
 Option sets are not stored in any standard Dataverse table. To retrieve them, you need to use the Web connector with the following query :
 ```
 = let Source = Json.Document(Web.Contents("https://organisationName.api.crm4.dynamics.com/api/data/v9.0/GlobalOptionSetDefinitions")),

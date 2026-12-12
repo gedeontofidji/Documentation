@@ -31,7 +31,7 @@ folder: mydoc
 * <a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-restricted-entities" target="_blank" rel="noopener noreferrer">Restricted tables requiring Dynamics 365 licenses</a>
 * <a href="https://mattruma.com/adventures-with-dataverse-virtual-tables-and-look-up-columns/?utm_source=substack&utm_medium=email" target="_blank" rel="noopener noreferrer">Virtual tables and lookup columns</a>
 * <a href="https://danikahil.com/open-sub-grid-records-in-a-modal-dialog-form-using-the-new-power-apps-grid-control/" target="_blank" rel="noopener noreferrer">Open subgrid records in a modal form</a>
-* <a href="https://orby.com.au/hide-new-button-on-lookup-controls-in-model-driven-apps-2/" target="_blank" rel="noopener noreferrer">Hide new button on lookup controls</a>. Can be done with form XLM Editor in XrmToolBox.
+* <a href="https://orby.com.au/hide-new-button-on-lookup-controls-in-model-driven-apps-2/" target="_blank" rel="noopener noreferrer">Hide new button on lookup controls</a>. Can be done with form XML Editor in XrmToolBox.
 * <a href="https://learn.microsoft.com/en-us/power-apps/maker/plan-designer/plan-designer" target="_blank" rel="noopener noreferrer">Overview of Plan Designer</a>  
 It helps to create a plan for your existing solution or a new one using copilot. It generates a detailed document that describes your solution. The plan covers the business problem, user requirements like user roles and stories, the data model, and technologies like apps. This feature saves time when you're trying to understand a solution's content and helps makers improve an existing solution.
 
@@ -44,7 +44,7 @@ In the environment:
 4. Choose Editable Grid
 5. Make sure the radio button under Web is selected then publish your customizations
 {% include image.html file="editableview1.png" max-width="50%" %}
-{% include image.html file="editableview2.png" max-width="800%" %}
+{% include image.html file="editableview2.png" max-width="80%" %}
 
 #### ⚙️ How to map fields between lead and opportunity
 1. Go to Settings > Customize > Customize the system
@@ -82,7 +82,7 @@ In the environment:
 * Install `Microsoft.CrmSdk.CoreAssemblies` NuGet package in Service, Utilities and Plugins projects
 * Install `MscrmTools.FluentQueryExpressions` NuGet package in Service and Plugins projects
 * Right click on the solution > Add new project > Search for `C# shared project` and create `Cor.Xrm.EntityWrappers` in the Shared folder
-* Right click on the plugin projet > Properties > Signing and sign the assembly with `Cor.Xrm.snk file` to be able to register it in XrmToolBox.
+* Right click on the plugin project > Properties > Signing and sign the assembly with `Cor.Xrm.snk file` to be able to register it in XrmToolBox.
 7. Use EarlyBoundGenerator to generate classes. `Copy the settings from another environment`
 8. Update `AssemblyInfo.cs file` in Plugin project
 
@@ -118,7 +118,7 @@ TraceMethodEnd();
 
 <div role="tabpanel" class="tab-pane" id="cli" markdown="1">
 ## Command Line Interface  
-Microsoft Power Platform CLI allows you to perform various operations within Microsoft Power Platform (<a href="https://learn.microsoft.com/fr-fr/power-platform/developer/cli/introduction?tabs=windows#install-power-platform-cli-for-windows" target="_blank" rel="noopener noreferrer">How to intstall PAC</a>)
+Microsoft Power Platform CLI allows you to perform various operations within Microsoft Power Platform (<a href="https://learn.microsoft.com/fr-fr/power-platform/developer/cli/introduction?tabs=windows#install-power-platform-cli-for-windows" target="_blank" rel="noopener noreferrer">How to install PAC</a>)
 </div>
 
 <div role="tabpanel" class="tab-pane" id="dynamics-app-outlook" markdown="1">
@@ -151,8 +151,8 @@ Plugin that connects Outlook with Power Apps, allowing users to track emails or 
 * Press `Fn+f12` to open the debug console
 * To help you debug, you can either display an alert popup, write a message in the debug console or stop the code at a specific moment:
 ```
-alert("Field update with succes with the value :" + nom);
-console.log("Field update with succes with the value :" + nom );
+alert("Field updated successfully with the value: " + nom);
+console.log("Field updated successfully with the value: " + nom);
 debugger;
 ```
 </div>

@@ -45,7 +45,7 @@ cor_ProducteurDechetTiers($select=name,),owninguser($select=title,mobilephone),c
 ```
 
 ### Get the value of a lookup field with Dataverse connector
-Write the following expression in a “Apply to each” loop :  
+Write the following expression in an “Apply to each” loop :  
 ```
 items('Apply_to_each')?[_my_field_value@OData.Community.Display.V1.FormattedValue]
 ```
