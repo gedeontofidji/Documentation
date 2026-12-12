@@ -10,6 +10,18 @@
 #
 # Each topic page also shows the articles of its topic in a "Further reading" box.
 
+- title: Xrm.App side panes in model-driven apps
+  url: https://debajmecrm.com/xrm-app-sidepanes-side-panes-model-driven-apps-dynamics-365/
+  date: 2026-12-12
+  source: debajmecrm.com
+  topics: [Model-driven apps]
+
+- title: What are generative pages in model-driven apps and how to create them
+  url: https://debajmecrm.com/what-are-generative-pages-model-driven-apps-how-to-create/
+  date: 2026-12-12
+  source: debajmecrm.com
+  topics: [Model-driven apps]
+
 - title: Bulk deletion in Dataverse
   url: https://www.microsoft.com/en-us/power-platform/blog/2026/06/10/bulk-deletion-in-dataverse/
   date: 2026-06-10
