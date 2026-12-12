@@ -1,0 +1,59 @@
+---
+layout: default
+---
+{%- assign items = site.data["reading-list"] -%}
+<div class="reading-list">
+  <div class="reading-list__intro">
+    <h1 class="page-title">{{ page.title }}</h1>
+    <p class="page-summary">{{ page.summary }}</p>
+  </div>
+
+  <div class="reading-list__body">
+    <aside class="reading-list__aside">
+      <div class="side-nav__title">Topics</div>
+      <div class="topic-filter" role="group" aria-label="Filter by topic">
+        <button type="button" class="topic-filter__button is-active" data-topic-filter="all" aria-pressed="true">All<span>{{ items.size }}</span></button>
+        {%- for topic in page.topics -%}
+          {%- assign topic_items = items | where_exp: "item", "item.topics contains topic" %}
+        <button type="button" class="topic-filter__button" data-topic-filter="{{ topic | slugify }}" aria-pressed="false">{{ topic }}<span>{{ topic_items.size }}</span></button>
+        {%- endfor %}
+      </div>
+
+      <div class="add-article">
+        <strong>Add an article</strong>
+        <p>Add these lines at the top of <code>_data/reading-list.yml</code>, then push.</p>
+<pre>- title: …
+  url: https://…
+  date: 2026-12-10
+  source: example.com
+  topics: [Dataverse]
+  note: optional</pre>
+      </div>
+    </aside>
+
+    <div class="reading-list__groups">
+      {%- for topic in page.topics -%}
+        {%- assign topic_items = items | where_exp: "item", "item.topics contains topic" -%}
+        {%- if topic_items.size > 0 %}
+      <section class="reading-group" data-topic="{{ topic | slugify }}">
+        <div class="reading-group__head">
+          <h2>{{ topic }}</h2>
+          <span>{{ topic_items.size }} article{% if topic_items.size > 1 %}s{% endif %}</span>
+        </div>
+        <div class="reading-cards">
+          {%- for item in topic_items %}
+          <div class="reading-card">
+            <a class="reading-card__title" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+            <div class="reading-card__meta"><span>{{ item.source }}</span>{% if item.date %}<span>{{ item.date | date: "%d %b %Y" }}</span>{% endif %}</div>
+            {%- if item.note %}
+            <div class="reading-card__note">{{ item.note }}</div>
+            {%- endif %}
+          </div>
+          {%- endfor %}
+        </div>
+      </section>
+        {%- endif -%}
+      {%- endfor %}
+    </div>
+  </div>
+</div>

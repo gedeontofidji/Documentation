@@ -1,0 +1,53 @@
+---
+layout: default
+---
+<div class="home">
+  <section class="hero">
+    <h1>{{ page.heading }}</h1>
+    <p>{{ page.subheading }}</p>
+    <div class="hero-search">
+      <div class="search-field search-field--large">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" aria-label="Search pages and reading list" placeholder="Search pages and reading list (FetchXML, OData, lookup…)" autocomplete="off" data-search-input="home-results">
+      </div>
+      <div class="search-results search-results--dropdown" id="home-results"></div>
+    </div>
+  </section>
+
+  <section class="topics" aria-labelledby="topics-title">
+    <h2 id="topics-title">Topics</h2>
+    <div class="topic-grid">
+      {%- for item in site.data.navigation.menu -%}
+        {%- if item.columns -%}
+          {%- for col in item.columns %}
+      <div class="topic-tile">
+        <div class="topic-tile__head">
+          <a class="topic-tile__title" href="{{ col.links[0].url | split: '#' | first | relative_url }}">{{ col.tile | default: col.title }}</a>
+          <span class="topic-tile__desc">{{ col.description }}</span>
+        </div>
+        <div class="pills">
+          {%- for l in col.links %}
+          <a class="pill" href="{{ l.url | relative_url }}">{{ l.title }}</a>
+          {%- endfor %}
+        </div>
+      </div>
+          {%- endfor -%}
+        {%- else %}
+      <div class="topic-tile">
+        <div class="topic-tile__head">
+          <a class="topic-tile__title" href="{{ item.url | default: item.links[0].url | split: '#' | first | relative_url }}">{{ item.title }}</a>
+          <span class="topic-tile__desc">{{ item.description }}</span>
+        </div>
+        <div class="pills">
+          {%- for l in item.links %}
+          <a class="pill" href="{{ l.url | relative_url }}">{{ l.title }}</a>
+          {%- endfor %}
+        </div>
+      </div>
+        {%- endif -%}
+      {%- endfor %}
+    </div>
+  </section>
+
+  <p class="home-footnote"><a href="{{ '/notes.html' | relative_url }}">Personal notes</a> · <a href="https://github.com/{{ site.repository }}">GitHub repository</a></p>
+</div>

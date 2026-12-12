@@ -1,0 +1,165 @@
+# Site navigation.
+# - menu:   the top bar. Also used for the topic tiles on the home page.
+# - groups: the left column of each page. A page joins a group with `group: <id>` in its front matter.
+# URLs have no leading slash. Add #section-id to point at a section of a page
+# (section ids are set on the ## headings of each page with {#section-id}).
+
+menu:
+  - title: Power Platform
+    columns:
+      - title: Platform
+        tile: Power Platform
+        description: Admin, licensing, ALM and Dataverse
+        links:
+          - title: Admin & licensing
+            url: admin-licensing.html
+          - title: ALM & deployment
+            url: alm-deployment.html
+          - title: Dataverse
+            url: dataverse.html
+      - title: Model-driven apps
+        description: Configuration, JavaScript and C# plugins
+        links:
+          - title: Configuration
+            url: model-driven-configuration.html
+          - title: JavaScript & ribbon
+            url: model-driven-javascript.html
+          - title: Plugins & C#
+            url: model-driven-plugins.html
+      - title: Canvas apps
+        description: SharePoint forms, Patch syntax
+        links:
+          - title: General
+            url: canvas-apps.html#general
+          - title: SharePoint forms
+            url: canvas-apps.html#sharepoint-forms
+          - title: Patch syntax
+            url: canvas-apps.html#patch-syntax
+      - title: Power Automate
+        description: Expressions, Dataverse, SharePoint
+        links:
+          - title: General
+            url: power-automate.html#general
+          - title: Common issues
+            url: power-automate.html#common-issues
+          - title: Dataverse
+            url: power-automate.html#dataverse
+          - title: SharePoint
+            url: power-automate.html#sharepoint
+      - title: Power BI
+        description: Model, Dataverse connection, interface
+        links:
+          - title: Documentation
+            url: power-bi.html#documentation
+          - title: Model best practices
+            url: power-bi.html#model-best-practices
+          - title: Dataverse connection
+            url: power-bi.html#dataverse-connection
+          - title: User interface
+            url: power-bi.html#user-interface
+
+  - title: XrmToolBox
+    description: One section per tool
+    two_columns: true
+    links:
+      - title: BPF Manager
+        url: xrmtoolbox.html#bpf-manager
+      - title: Early Bound Generator
+        url: xrmtoolbox.html#early-bound-generator
+      - title: Early Translator
+        url: xrmtoolbox.html#early-translator
+      - title: FetchXML Builder
+        url: xrmtoolbox.html#fetchxml-builder
+      - title: Plugin Registration
+        url: xrmtoolbox.html#plugin-registration
+      - title: Plugin Trace Viewer
+        url: xrmtoolbox.html#plugin-trace-viewer
+      - title: Polymorphic Lookup Manager
+        url: xrmtoolbox.html#polymorphic-lookup-manager
+      - title: Ribbon Workbench
+        url: xrmtoolbox.html#ribbon-workbench
+      - title: User Settings Utility
+        url: xrmtoolbox.html#user-settings-utility
+      - title: Webresources Manager
+        url: xrmtoolbox.html#webresources-manager
+
+  - title: SharePoint
+    description: REST API, lists, SPFx, PnP Modern Search
+    links:
+      - title: General
+        url: sharepoint.html#general
+      - title: REST API
+        url: sharepoint.html#rest-api
+      - title: Content types
+        url: sharepoint.html#content-types
+      - title: Lists & libraries
+        url: sharepoint.html#lists-and-libraries
+      - title: SPFx
+        url: spfx.html
+      - title: PnP Modern Search
+        url: pnp-modern-search.html
+
+  - title: Microsoft 365
+    description: Admin centers, PowerShell, tools to try
+    url: microsoft-365.html
+    links:
+      - title: Useful links
+        url: microsoft-365.html#useful-links
+      - title: PowerShell
+        url: microsoft-365.html#powershell
+      - title: To try
+        url: microsoft-365.html#to-try
+
+groups:
+  - id: platform
+    title: Power Platform
+    pages:
+      - title: Admin & licensing
+        url: admin-licensing.html
+      - title: ALM & deployment
+        url: alm-deployment.html
+      - title: Dataverse
+        url: dataverse.html
+  - id: model-driven
+    title: Model-driven apps
+    pages:
+      - title: Configuration
+        url: model-driven-configuration.html
+      - title: JavaScript & ribbon
+        url: model-driven-javascript.html
+      - title: Plugins & C#
+        url: model-driven-plugins.html
+  - id: canvas-apps
+    title: Canvas apps
+    pages:
+      - title: Canvas apps
+        url: canvas-apps.html
+  - id: power-automate
+    title: Power Automate
+    pages:
+      - title: Power Automate
+        url: power-automate.html
+  - id: power-bi
+    title: Power BI
+    pages:
+      - title: Power BI
+        url: power-bi.html
+  - id: xrmtoolbox
+    title: XrmToolBox
+    pages:
+      - title: XrmToolBox
+        url: xrmtoolbox.html
+  - id: sharepoint
+    title: SharePoint
+    pages:
+      - title: SharePoint
+        url: sharepoint.html
+      - title: SPFx
+        url: spfx.html
+      - title: PnP Modern Search
+        url: pnp-modern-search.html
+  - id: microsoft-365
+    title: Microsoft 365
+    pages:
+      - title: Microsoft 365
+        url: microsoft-365.html

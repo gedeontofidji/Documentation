@@ -1,0 +1,92 @@
+# Reading list: articles picked from newsletters.
+# To add one, copy this block to the top of the list and change the values:
+#
+# - title: Article title
+#   url: https://...
+#   date: 2026-12-10        # optional: when you read it, or when it was published
+#   source: example.com      # site or newsletter name
+#   topics: [Dataverse]      # one or more of the topics listed in reading-list.md
+#   note: Optional personal note
+#
+# Each topic page also shows the articles of its topic in a "Further reading" box.
+
+- title: Bulk deletion in Dataverse
+  url: https://www.microsoft.com/en-us/power-platform/blog/2026/06/10/bulk-deletion-in-dataverse/
+  date: 2026-06-10
+  source: Power Platform blog
+  topics: [Dataverse]
+
+- title: Advanced connector policies are generally available
+  url: https://www.microsoft.com/en-us/power-platform/blog/2026/06/04/advanced-connector-policies-are-generally-available/
+  date: 2026-06-04
+  source: Power Platform blog
+  topics: [Admin & licensing]
+
+- title: Strengthen data protection in Dataverse
+  url: https://www.microsoft.com/en-us/power-platform/blog/2025/08/07/data-protection-in-dataverse/
+  date: 2025-08-07
+  source: Power Platform blog
+  topics: [Dataverse]
+
+- title: Long-term data retention
+  url: https://www.microsoft.com/en-us/power-platform/blog/2025/06/09/long-term-retention/
+  date: 2025-06-09
+  source: Power Platform blog
+  topics: [Dataverse]
+
+- title: Customize model-driven forms to leverage Copilot Studio content
+  url: https://www.microsoft.com/en-us/power-platform/blog/power-apps/customize-model-driven-forms-to-leverage-copilot-studio-content-preview/
+  source: Power Platform blog
+  topics: [Model-driven apps]
+
+- title: Hide the new button on lookup controls
+  url: https://orby.com.au/hide-new-button-on-lookup-controls-in-model-driven-apps-2/
+  source: orby.com.au
+  topics: [Model-driven apps]
+  note: Can also be done with Form XML Editor in XrmToolBox.
+
+- title: Open subgrid records in a modal form
+  url: https://danikahil.com/open-sub-grid-records-in-a-modal-dialog-form-using-the-new-power-apps-grid-control/
+  source: danikahil.com
+  topics: [Model-driven apps]
+
+- title: Security role to open Excel Online
+  url: https://www.linkedin.com/pulse/new-microsoft-update-triggers-errors-excel-online-crm-nicu-aleman-sowaf
+  source: linkedin.com
+  topics: [Model-driven apps]
+  note: officedocument table.
+
+- title: Outlook deep linking
+  url: https://joegill.com/power-apps-outlook-deep-linking/
+  source: joegill.com
+  topics: [Model-driven apps]
+
+- title: Virtual tables and lookup columns
+  url: https://mattruma.com/adventures-with-dataverse-virtual-tables-and-look-up-columns/
+  source: mattruma.com
+  topics: [Dataverse, Model-driven apps]
+
+- title: Centralized SharePoint storage for sales documents
+  url: https://jscheper.com/single-sharepoint-document-storage-sales-process/
+  source: jscheper.com
+  topics: [Model-driven apps, SharePoint]
+
+- title: Check user role for authorization
+  url: https://powerpro.nl/power-automate-check-user-role-for-authorization/
+  source: powerpro.nl
+  topics: [Power Automate]
+
+- title: Fixing OData filter errors when strings contain apostrophes
+  url: https://www.linkedin.com/pulse/escape-single-quotes-odata-filter-query-power-ian-bennett-/
+  source: linkedin.com
+  topics: [Power Automate]
+
+- title: Translate your list column names
+  url: https://manueltgomes.com/microsoft/sharepoint/translate-your-list-column-names/
+  source: manueltgomes.com
+  topics: [SharePoint]
+
+- title: Display the SharePoint version number in a Word document
+  url: https://www.linkedin.com/pulse/int%C3%A9grer-le-champ-n-de-version-sharepoint-dans-un-quickpart-dorigo-nhw3c
+  source: linkedin.com
+  topics: [SharePoint]

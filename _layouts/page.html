@@ -1,68 +1,59 @@
 ---
 layout: default
 ---
+{%- assign group = site.data.navigation.groups | where: "id", page.group | first -%}
+{%- assign current_index = nil -%}
+<div class="page-wrap{% unless group %} page-wrap--single{% endunless %}">
+  {%- if group %}
+  <nav class="side-nav" aria-label="{{ group.title }}">
+    <div class="side-nav__title">{{ group.title }}</div>
+    {%- for p in group.pages -%}
+      {%- assign p_url = "/" | append: p.url -%}
+      {%- if p_url == page.url -%}
+        {%- assign current_index = forloop.index0 -%}
+        {%- if group.pages.size > 1 %}
+    <a class="side-nav__link is-current" aria-current="page" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+        {%- endif %}
+    <div class="side-nav__sections" data-page-sections></div>
+      {%- else %}
+    <a class="side-nav__link" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      {%- endif -%}
+    {%- endfor %}
+  </nav>
+  {%- endif %}
 
-<div class="post-header">
-   <h1 class="post-title-main">{{ page.title }}</h1>
+  <article class="content">
+    <h1 class="page-title">{{ page.title }}</h1>
+    {%- if page.summary %}
+    <p class="page-summary">{{ page.summary }}</p>
+    {%- endif %}
+
+{{ content }}
+
+    {%- if page.reading_topic %}
+    {% include further-reading.html topic=page.reading_topic %}
+    {%- endif %}
+
+    <footer class="page-footer">
+      <div>
+        {%- if current_index and current_index > 0 -%}
+          {%- assign prev_index = current_index | minus: 1 -%}
+          {%- assign prev_page = group.pages[prev_index] %}
+        <a href="{{ prev_page.url | relative_url }}">← {{ prev_page.title }}</a>
+        {%- endif %}
+      </div>
+      {%- if site.github_editme_path %}
+      <a class="page-footer__edit" href="https://github.com/{{ site.github_editme_path }}{{ page.path }}">Edit on GitHub</a>
+      {%- endif %}
+      <div>
+        {%- if current_index -%}
+          {%- assign next_index = current_index | plus: 1 -%}
+          {%- if next_index < group.pages.size -%}
+            {%- assign next_page = group.pages[next_index] %}
+        <a href="{{ next_page.url | relative_url }}">{{ next_page.title }} →</a>
+          {%- endif -%}
+        {%- endif %}
+      </div>
+    </footer>
+  </article>
 </div>
-
-{% if page.simple_map == true %}
-
-<script>
-    $(document).ready ( function(){
-        $('.box{{page.box_number}}').addClass('active');
-    });
-</script>
-
-{% include custom/{{page.map_name}}.html %}
-
-{% elsif page.complex_map == true %}
-
-<script>
-    $(document).ready ( function(){
-        $('.modalButton{{page.box_number}}').addClass('active');
-    });
-</script>
-
-{% include custom/{{page.map_name}}.html %}
-
-{% endif %}
-
-<div class="post-content">
-
-   {% if page.summary %}
-    <div class="summary">{{page.summary}}</div>
-   {% endif %}
-
-    {% unless page.toc == false %}
-    {% include toc.html %}
-    {% endunless %}
-
-
-    {% if site.github_editme_path %}
-
-    <a target="_blank" rel="noopener" href="https://github.com/{{site.github_editme_path}}{{page.path}}" class="btn btn-default githubEditButton" role="button"><i class="fa fa-github fa-lg"></i> Edit me</a>
-
-    {% endif %}
-
-   {{content}}
-
-    <div class="tags">
-        {% if page.tags != null %}
-        <b>Tags: </b>
-        {% assign projectTags = site.data.tags.allowed-tags %}
-        {% for tag in page.tags %}
-        {% if projectTags contains tag %}
-        <a href="{{ "tag_" | append: tag | append: ".html" }}" class="btn btn-default navbar-btn cursorNorm" role="button">{{page.tagName}}{{tag}}</a>
-        {% endif %}
-        {% endfor %}
-        {% endif %}
-    </div>
-
-{% include commento.html %}
-
-</div>
-
-{{site.data.alerts.hr_shaded}}
-
-{% comment %} Copyright 2021 Google LLC {% endcomment %}

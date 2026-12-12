@@ -1,0 +1,15 @@
+{%- assign topic = include.topic -%}
+{%- assign fr_items = site.data["reading-list"] | where_exp: "item", "item.topics contains topic" -%}
+{%- if fr_items.size > 0 %}
+<section class="further-reading" aria-labelledby="further-reading-title">
+  <div class="further-reading__head">
+    <h2 id="further-reading-title">Further reading</h2>
+    <a href="{{ '/reading-list.html' | relative_url }}">From the reading list →</a>
+  </div>
+  <ul>
+    {%- for item in fr_items %}
+    <li><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a> <span class="muted">· {{ item.source }}</span>{% if item.note %}<div class="further-reading__note">{{ item.note }}</div>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif -%}

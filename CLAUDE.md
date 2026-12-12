@@ -4,39 +4,37 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A personal knowledge base (notes, snippets, links) on Microsoft Power Platform (Dataverse, model-driven apps, Canvas apps, Power Automate, Power BI), XrmToolBox, SharePoint (SPFx, PnP Modern Search) and Microsoft 365. It is built on the Jekyll **Documentation Theme** (Tom Johnson's `documentation-theme-jekyll`), and is published with GitHub Pages as a project site under the `/Documentation` base path (repo `gedeontofidji/Documentation`, branch `main`). Most work is editing Markdown content, not theme code. Pages are written in English. Some notes on `index.md` are in French.
+A personal knowledge base (notes, snippets, links) on Power Platform (Dataverse, model-driven apps, Canvas apps, Power Automate, Power BI), XrmToolBox, SharePoint (SPFx, PnP Modern Search) and Microsoft 365. It is a Jekyll site with a custom light theme: top navigation with dropdowns, no Bootstrap and no jQuery. It is published with GitHub Pages as a project site under `/Documentation` (repo `gedeontofidji/Documentation`). Everything on the site is in English, except the personal notes in `pages/notes.md`.
+
+## Working rules
+
+- Do not run git commands that change the repo (branch, commit, push, reset…). Give the commands to the user.
+- Pages stay in English. Don't add site features (TOC, breadcrumbs, extra sections) that weren't asked for.
 
 ## Build / preview
 
-There is no Gemfile, no CI workflow and no test suite. GitHub Pages builds the site on push. To preview locally, Ruby and Jekyll are needed (e.g. `gem install github-pages` or a Gemfile you add yourself):
+There is no Gemfile, CI or test suite. GitHub Pages builds the site (Jekyll 3 via the `github-pages` gem, with `jekyll-redirect-from`). Ruby is not installed on the user's machine, so the site is checked by publishing a branch in *Settings › Pages*. With Ruby: `gem install github-pages` then `jekyll serve` (127.0.0.1:4000).
 
-```
-jekyll serve            # serves on 127.0.0.1:4000 (host/port set in _config.yml)
-```
+## How it fits together
 
-PDF output (`pdf-mydoc.sh`, a Mac/Git Bash script) builds with `_config.yml,pdfconfigs/config_mydoc_pdf.yml` and then runs Prince (`prince --input-list=_site/pdfconfigs/prince-list.txt`). Only sidebar items with `output: pdf` appear in the PDF. `_site/` and `_pdf` are git-ignored.
-
-## How content is wired together
-
-- **Pages** live in `pages/mydoc/mydoc_<topic>.md`. Each has front matter with `title`, `keywords`, `summary`, `sidebar: mydoc_sidebar`, `permalink: mydoc_<topic>.html`, `toc: false`, and usually `folder: mydoc`. The site is flat: the permalink is the URL, whatever folder the file is in.
-- **Navigation**: a new page shows up in the left nav only once an entry is added to `_data/sidebars/mydoc_sidebar.yml` (`title`, `url: /mydoc_<topic>.html`, `output: web` or `web, pdf`). `_data/topnav.yml` drives the top bar. `_includes/links.html` builds Markdown reference-style links from every sidebar URL, so `[mydoc_powerbi]` works as a link on any page that ends with `{% include links.html %}`.
-- **Tabbed layout**: almost every page is a Bootstrap nav-tabs block: a `<ul id="profileTabs" class="nav nav-tabs">` with `<a class="noCrossRef" href="#id" data-toggle="tab">` items, followed by `<div class="tab-content">` and one `<div role="tabpanel" class="tab-pane" id="id" markdown="1">` per tab (the first is `active`). To add a section, add both the `<li>` and the matching `tab-pane` div. Keep `markdown="1"` so Markdown renders inside the HTML.
-- **Includes** used in content:
-  - `{% include image.html file="name.png" max-width="65%" %}`: images go in `images/` (flat).
+- **Pages** live flat in `pages/*.md`. Front matter: `title`, `keywords`, optional `summary`, `permalink: <name>.html` (the URL; always root level), `group: <id>` (left navigation) and optional `reading_topic` ("Further reading" box). Old `mydoc_*.html` URLs are kept with `redirect_from`.
+- **`_data/navigation.yml`** drives three things:
+  - `menu`: the top bar (`_includes/header.html`). An item with `columns` becomes the Power Platform mega menu, an item with `links` a dropdown, an item with only `url` a plain link.
+  - The same `menu` feeds the topic tiles on the home page (`_layouts/home.html`).
+  - `groups`: the left column of each page (`_layouts/page.html`). It lists the group's pages, and `js/site.js` adds the current page's `##` sections under it. Previous/next links follow the group order.
+- **Section anchors**: every `##` heading has an explicit id, `## Power BI {#power-bi}`. The menu links point at these ids (`power-bi.html#dataverse-connection`), so renaming one means updating `navigation.yml`. Only `##` headings show in the left column.
+- **Reading list**: articles live in `_data/reading-list.yml` (`title`, `url`, optional `date`, `source`, `topics: [...]`, optional `note`). `reading-list.md` sets the order of the topic groups, and every topic used must be listed there. `_includes/further-reading.html` shows a topic's articles on pages with a matching `reading_topic`. Newsletter or blog articles go here; official docs stay on the pages.
+- **Search**: `search.json` indexes the full text of every page plus the reading list. `js/site.js` searches it client-side (header search button, `/` shortcut, home page field). Pages with `search: exclude` are skipped.
+- **Includes for content**, each kept on one line so they also work inside lists:
+  - `{% include image.html file="x.png" max-width="60%" %}` (images in `images/`)
   - `{% include note.html content="..." %}`
-  - `{% include tip.html content="..." file="..." max-width="..." %}`: a customized tip that can also embed an image.
-  Escape double quotes inside `content="..."` as `\"`.
-- **Section headings** follow the emoji legend kept on `index.md` (Emoji tab): 📚 Documentation, 🪜 Steps, 🐞 Debugging, ⚙️ How to ..., ❗ Common issues, 💡 Tips. Short warnings or key rules are often written as inline code spans (`` `Never use clone a solution` ``).
-- **External links** use raw HTML with `target="_blank" rel="noopener noreferrer"`, which is the convention across pages.
-- **Internal links** are relative and have no leading slash (`mydoc_powerbi.html`, `images/x.png`), because no `baseurl` is set. The theme strips the leading `/` from sidebar URLs. The one exception is links to static files in `zip/` and `javascript/`, which are written as absolute `/Documentation/...` paths.
-- `js/customscripts.js` saves the last opened tab in `localStorage` under the `<ul>` id. Every page uses `id="profileTabs"`, so tab ids that are shared between pages (e.g. `#general`) reopen across pages.
-- **Downloadable files**: Power Platform solution zips go in `zip/`, sample code in `javascript/`, and PDFs in `pdf/`. Zips and scripts are linked with absolute `/Documentation/...` paths. The PDF in `mydoc_canvaapps.md` is linked with a relative path.
-- Markdown is kramdown in GFM mode with Rouge highlighting. Liquid runs on every page, so code samples that contain `{{ }}` or `{% %}` must be wrapped in `{% raw %}...{% endraw %}`.
-
-## Leftovers from the theme
-
-`mydoc_generating_pdfs.md`, `_data/sidebars/other.yml`, `pdfconfigs/config_product*_pdf.yml` and the "Jekyll Help/Products" topnav dropdown come from the original theme and point at pages that do not exist here. Leave them alone unless asked.
+  - `{% include tip.html content="..." file="..." max-width="..." %}`
+  - `{% include warning.html content="..." %}`
+  Escape quotes inside `content` as `\"`. Markdown (backticks, *italics*) works inside.
+- **Links**: external links use raw HTML with `target="_blank" rel="noopener noreferrer"`. Internal links are relative (`model-driven-javascript.html#dynamic-ribbon-button`). In layouts, use `| relative_url`. Static downloads in `zip/` and `javascript/` are linked as `/Documentation/...`.
+- **Code blocks** must name a language (`csharp`, `javascript`, `powershell`, `xml`, or `text` for Power Fx, DAX, M and OData, which Rouge does not know). `js/site.js` adds the label and the Copy button. Liquid runs on every page, so a sample containing `{{` or `{%` must be wrapped in `{% raw %}`.
+- **Styling**: `css/site.css` (CSS variables at the top), `css/syntax.css` (Rouge colors for the dark code blocks). Fonts: Inter, Space Grotesk, JetBrains Mono from Google Fonts.
 
 ## Encoding
 
-Files are UTF-8 and contain emoji and accented French text. Windows PowerShell 5.1 reads UTF-8 files without a BOM as ANSI and shows mojibake. Use the Read/Edit tools, or pass `-Encoding utf8`, and never re-save files in another encoding.
+Files are UTF-8 with emoji and some French text. Windows PowerShell 5.1 reads UTF-8 without a BOM as ANSI and garbles it. Use the Read/Edit tools or `-Encoding utf8`.
