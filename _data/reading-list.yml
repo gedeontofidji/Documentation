@@ -10,6 +10,12 @@
 #
 # Each topic page also shows the articles of its topic in a "Further reading" box.
 
+- title: How To Make Dialogs With Generative Pages
+  url: https://dianabirkelbach.wordpress.com/2026/10/03/how-to-make-dialogs-with-generative-pages/
+  date: 2026-12-18
+  source:
+  topics: [Model-driven apps]
+  
 - title: Xrm.App side panes in model-driven apps
   url: https://debajmecrm.com/xrm-app-sidepanes-side-panes-model-driven-apps-dynamics-365/
   date: 2026-12-12
